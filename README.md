@@ -1,8 +1,8 @@
 # The Funniest One-Line Text From Your Cat at 3 A.M.
 
-![make.fun LIVE](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60.svg)
-![status: LIVE](https://img.shields.io/badge/status-LIVE-brightgreen)
-![entry: LIVE](https://img.shields.io/badge/entry-LIVE-orange)
+[![make.fun · u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60.svg)](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60)
+[![rank](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60/Gyokuen01/quiet-lynx-cat-text-3am/rank.svg)](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60)
+[![reward](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60/Gyokuen01/quiet-lynx-cat-text-3am/reward.svg)](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60)
 
 A tiny deterministic program for the make.fun competition
 [u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60).
@@ -28,4 +28,4 @@ cat /output/entry.txt
 Outside the grader, if `/output` is not writable, the program
 writes to `./output/entry.txt` instead. Set `OUTPUT_DIR` to choose
 the directory explicitly. The output is byte-identical on every
-run.
+run, and the program verifies its own write by reading it back.
