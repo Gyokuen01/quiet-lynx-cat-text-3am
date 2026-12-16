@@ -1,7 +1,7 @@
 # The Funniest One-Line Text From Your Cat at 3 A.M.
 
+![make.fun LIVE](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60.svg)
 ![status: LIVE](https://img.shields.io/badge/status-LIVE-brightgreen)
-![competition: LIVE on make.fun](https://img.shields.io/badge/make.fun-LIVE-blue)
 ![entry: LIVE](https://img.shields.io/badge/entry-LIVE-orange)
 
 A tiny deterministic program for the make.fun competition

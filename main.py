@@ -24,7 +24,9 @@ escalation of nothing into a shared legal obligation.
 
 The program is intentionally boring around the joke: one fixed
 line, written deterministically to /output/entry.txt, with local
-fallbacks so the same code can be tested outside the grader.
+fallbacks so the same code can be tested outside the grader, and
+a read-back check so a truncated or mangled write fails loudly
+here instead of silently scoring zero in front of the judge.
 """
 
 import os
@@ -78,19 +80,34 @@ def output_path() -> str:
     return os.path.join(os.getcwd(), "output", "entry.txt")
 
 
-def main() -> int:
-    line = validate(LINE)
-    path = output_path()
-    # Create the parent directory if needed, but never remove or
-    # recreate the output directory itself: in the grader it is a
-    # mount point, and deleting it would fail the whole run.
+def write_entry(path: str, line: str) -> None:
+    """Write the line plus one trailing newline, then verify it.
+
+    The parent directory is created if needed, but the output
+    directory itself is never removed or recreated: in the grader
+    it is a mount point, and deleting it would fail the whole run.
+    After writing, the file is read back and compared byte for
+    byte with what was intended, so any short write or encoding
+    surprise raises instead of reaching the judge mangled.
+    """
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
-    # A single trailing newline: still one line of text, and the
-    # friendliest possible shape for any text reader downstream.
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(line + "\n")
+    expected = (line + "\n").encode("utf-8")
+    with open(path, "wb") as handle:
+        handle.write(expected)
+    with open(path, "rb") as handle:
+        actual = handle.read()
+    if actual != expected:
+        raise IOError(
+            f"read-back mismatch for {path}: "
+            f"wrote {len(expected)} bytes, read {len(actual)}"
+        )
+
+
+def main() -> int:
+    line = validate(LINE)
+    write_entry(output_path(), line)
     return 0
 
 
